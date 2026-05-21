@@ -1,0 +1,48 @@
+<section class="hero text-white rounded-3 mb-4 px-4 py-5">
+  <h1 class="display-6 fw-semibold mb-2">Track Flow</h1>
+  <p class="lead mb-4 opacity-90">
+    Music catalog: genres, artists, audio uploads, and personal playlists — Django REST + JWT backend, Angular SPA.
+  </p>
+  <ng-container *ngIf="currentUser$ | async as user; else guestActions">
+    <p class="mb-3 small opacity-75">Signed in as <strong>{{ user.username }}</strong></p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-light" routerLink="/tracks">Tracks</a>
+      <a class="btn btn-outline-light" routerLink="/playlists">Playlists</a>
+      <a class="btn btn-outline-light" routerLink="/artists">Artists</a>
+      <a class="btn btn-outline-light" routerLink="/genres">Genres</a>
+    </div>
+  </ng-container>
+  <ng-template #guestActions>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-light" routerLink="/register">Get started</a>
+      <a class="btn btn-outline-light" routerLink="/login">Sign in</a>
+      <a class="btn btn-outline-light" routerLink="/genres">Browse genres</a>
+    </div>
+  </ng-template>
+</section>
+
+<div class="row">
+  <div class="col-12">
+    <h2 class="h4 page-header">Featured genres</h2>
+    <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+    <div class="text-center py-5" *ngIf="loading">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+    <div class="row" *ngIf="!loading">
+      <div class="col-md-4 mb-4" *ngFor="let genre of genres">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ genre.name }}</h5>
+            <p class="card-text text-muted small">{{ genre.description || 'No description yet.' }}</p>
+            <a routerLink="/genres" class="btn btn-sm btn-outline-primary">Open genres</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12" *ngIf="genres.length === 0 && !error">
+        <p class="text-muted">No genres in the database yet. Sign in and add some on the Genres page.</p>
+      </div>
+    </div>
+  </div>
+</div>

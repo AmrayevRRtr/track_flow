@@ -1,0 +1,43 @@
+<div class="col-md-6 offset-md-3 mt-5">
+  <div class="card">
+    <div class="card-header">
+      <h4>Login</h4>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="alert alert-success" *ngIf="registeredHint">
+          Account created. Sign in with your new credentials.
+        </div>
+        <div class="alert alert-danger" *ngIf="error">
+          {{error}}
+        </div>
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" class="form-control" id="username" formControlName="username" 
+                [ngClass]="{ 'is-invalid': submitted && f['username'].errors }">
+          <div *ngIf="submitted && f['username'].errors" class="invalid-feedback">
+            <div *ngIf="f['username'].errors['required']">Username is required</div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" formControlName="password"
+                [ngClass]="{ 'is-invalid': submitted && f['password'].errors }">
+          <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+            <div *ngIf="f['password'].errors['required']">Password is required</div>
+          </div>
+        </div>
+        <div class="d-grid">
+          <button [disabled]="loading" class="btn btn-primary">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-1"></span>
+            Login
+          </button>
+        </div>
+        <div class="mt-3 text-center">
+          <span class="text-muted">No account?</span>
+          <a routerLink="/register" class="ms-1">Create one</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div> 
